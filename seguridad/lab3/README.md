@@ -18,7 +18,7 @@
   - Las dos actions del `gate.yml` del curso estaban por tag (`@v4`, `@v7`). Como el control de pipeline revisa todos los workflows, se fijaron por SHA; si no, bloqueaba todos los PR.
   - Con `secrets: inherit` el workflow reutilizable (otra cuenta) no recibía la llave del agente. Se pasa explícita en `auditgate.yml` (PR #2).
 
-Evidencias: `01-workflow-auditgate.png`, `02-gate-verde-en-main.png` y la captura de branch protection (`00-branch-protection.png`).
+Evidencias: branch protection sobre `main` (`00a-branch-protection-lista.png`) con `Security Gate` como check requerido (`00b-branch-protection-security-gate.png`), `01-workflow-auditgate.png` y `02-gate-verde-en-main.png`.
 
 ## 2. Un PR que el gate bloquea
 
