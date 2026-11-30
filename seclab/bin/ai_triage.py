@@ -113,7 +113,11 @@ def ask_ai(report):
             base + "/chat/completions", data=json.dumps(payload).encode("utf-8"),
             method="POST",
             headers={"Authorization": "Bearer " + key,
-                     "Content-Type": "application/json"})
+                     "Content-Type": "application/json",
+                     # Groq está detrás de Cloudflare: el UA por defecto de
+                     # urllib ("Python-urllib/…") recibe 403 code 1010. Un UA
+                     # de navegador evita el bloqueo.
+                     "User-Agent": "Mozilla/5.0 (seclab-gate-ai)"})
         with urllib.request.urlopen(req, timeout=90) as r:
             data = json.loads(r.read().decode("utf-8"))
         # Solo el `content` final; el reasoning_content es borrador, no se publica.
