@@ -94,9 +94,13 @@ def buscar_productos():
 
 @app.get("/productos/baratos")
 def productos_baratos():
-    maximo = request.args.get("max", "100000")
-    sql = f"SELECT id, nombre, precio FROM productos WHERE visible = 1 AND precio <= {maximo}"
-    filas = db().execute(sql).fetchall()
+    try:
+        maximo = int(request.args.get("max", "100000"))
+    except ValueError:
+        return jsonify(error="max debe ser un numero entero"), 400
+    filas = db().execute(
+        "SELECT id, nombre, precio FROM productos WHERE visible = 1 AND precio <= ?", (maximo,)
+    ).fetchall()
     return jsonify([dict(f) for f in filas])
 
 
