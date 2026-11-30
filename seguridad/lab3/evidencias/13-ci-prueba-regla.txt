@@ -1,0 +1,4 @@
+Run semgrep --test --metrics=off rules/
+1/1: ✓ All tests passed
+No tests for fixes found.
+If Semgrep missed a finding, please send us feedback to let us know!

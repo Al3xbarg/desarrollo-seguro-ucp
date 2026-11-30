@@ -1,0 +1,7 @@
+== 1) semgrep --test rules/ ==
+1/1: ✓ All tests passed
+== 2) fixtures ==
+  sin el control (reglas de fabrica del gate): vulnerable.py -> 0 hallazgo(s)
+  con la regla: vulnerable.py -> 1 (se espera >= 1) | seguro.py -> 0 (se espera 0)
+OK: la regla marca el vulnerable y respeta el seguro.
+exit=0

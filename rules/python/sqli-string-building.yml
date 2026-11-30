@@ -1,0 +1,51 @@
+# Lab 3 - amenaza T15 del Lab 1: inyeccion SQL en la busqueda de productos.
+# Patron: SQL armado con datos (f-string, +, %, .format o += no literal)
+# que termina en execute/executemany/executescript.
+rules:
+  - id: sqli-string-building
+    languages: [python]
+    severity: ERROR
+    message: >-
+      SQL armado con datos del usuario (f-string, +, %, .format o +=) y
+      ejecutado. Usa SQL fijo con placeholders (?) y pasa los valores como
+      parametros: execute("... WHERE x = ?", (valor,)).
+    metadata:
+      cwe: "CWE-89"
+      owasp: "A03:2021 - Injection"
+      asvs: "V1 - consultas parametrizadas"
+      lab1: "T15 - Inyeccion SQL en la busqueda (buscar_productos), riesgo 9"
+    patterns:
+      - pattern-either:
+          - pattern: $CUR.$EXEC(f"...", ...)
+          - pattern: $CUR.$EXEC("..." % $X, ...)
+          - pattern: $CUR.$EXEC("..." + $X, ...)
+          - pattern: $CUR.$EXEC("...".format(...), ...)
+          - patterns:
+              - pattern-either:
+                  - pattern-inside: |
+                      $Q = f"..."
+                      ...
+                  - pattern-inside: |
+                      $Q = "..." + $X
+                      ...
+                  - pattern-inside: |
+                      $Q = "..." % $X
+                      ...
+                  - pattern-inside: |
+                      $Q = "...".format(...)
+                      ...
+                  - patterns:
+                      - pattern-inside: |
+                          def $F(...):
+                            ...
+                            $Q += $Y
+                            ...
+                      - metavariable-pattern:
+                          metavariable: $Y
+                          patterns:
+                            - pattern-not: |
+                                "..."
+              - pattern: $CUR.$EXEC($Q, ...)
+      - metavariable-regex:
+          metavariable: $EXEC
+          regex: ^(execute|executemany|executescript)$
