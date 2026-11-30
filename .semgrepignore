@@ -1,0 +1,15 @@
+# Igual que los valores por defecto de semgrep, mas rules/:
+# ahi viven los casos de prueba de las reglas, no codigo de la app.
+node_modules/
+build/
+dist/
+vendor/
+.env/
+.venv/
+.tox/
+*.min.js
+test/
+tests/
+.semgrep
+.semgrep_logs/
+rules/
