@@ -92,6 +92,14 @@ def buscar_productos():
     return jsonify([dict(f) for f in filas])
 
 
+@app.get("/productos/baratos")
+def productos_baratos():
+    maximo = request.args.get("max", "100000")
+    sql = f"SELECT id, nombre, precio FROM productos WHERE visible = 1 AND precio <= {maximo}"
+    filas = db().execute(sql).fetchall()
+    return jsonify([dict(f) for f in filas])
+
+
 # ---------------------------------------------------------------------------
 # KATA A05 · Cross-site scripting (XSS) almacenado
 # Las reseñas se insertan en el HTML tal como llegaron.
