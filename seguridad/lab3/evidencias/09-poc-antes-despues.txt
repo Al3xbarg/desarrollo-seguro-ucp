@@ -1,0 +1,6 @@
+== ANTES del fix (commit 6c6bcb8) ==
+GET /productos/baratos?max=100000       -> 200 Mouse inalámbrico ($90000), Cable USB-C ($25000), Café D'Origen 500 g ($38000)
+GET /productos/baratos?max=0%20OR%201=1 -> 200 Teclado mecánico ($250000), Mouse inalámbrico ($90000), Monitor 27 pulgadas ($1100000), Cable USB-C ($25000), Café D'Origen 500 g ($38000), Portátil de exhibición (precio interno) ($1)
+== DESPUES del fix (commit 7f085c3) ==
+GET /productos/baratos?max=100000       -> 200 Mouse inalámbrico ($90000), Cable USB-C ($25000), Café D'Origen 500 g ($38000)
+GET /productos/baratos?max=0%20OR%201=1 -> 400 {'error': 'max debe ser un numero entero'}

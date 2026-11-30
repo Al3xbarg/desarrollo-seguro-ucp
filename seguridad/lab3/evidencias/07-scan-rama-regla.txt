@@ -1,0 +1,9 @@
+Auditgate scan — base origin/main (a4e5a2b) → HEAD (0fae36d)
+  ⚠ tienes cambios sin commitear: no se evalúan (el PR solo lleva commits)
+  Lenguajes: python (39), java (4), javascript (3), php (3), c (1), rust (1)
+  ✔ secrets  gitleaks   0 nuevos
+  ✔ sast     semgrep    0 nuevos
+  ✔ deps     osv-scanner 0 nuevos  (ecosistemas: Maven, PyPI, npm · 132 previa(s): deuda, no bloquea)
+  ✔ actions  auditgate  fijadas por SHA
+✅ Pasa: el PR no introduce problemas que el gate bloquee.
+exit=0
