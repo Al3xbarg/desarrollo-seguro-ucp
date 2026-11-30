@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Alumno** | Alexander Barrera Garzón (@Al3xbarg) |
+| **Integrantes** | Ana Sofia Rojas Cortés (@SofiaaCortes) · Alexander Barrera Garzón (@Al3xbarg) |
 | **Fecha** | 2026-11-29 21:43 |
 | **Repositorio** | Al3xbarg/desarrollo-seguro-ucp |
 | **Rama** | `lab/al3xbarg-log4shell` |
